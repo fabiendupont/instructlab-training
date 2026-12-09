@@ -310,7 +310,12 @@ class Model:
             get_peft_model,
             prepare_model_for_kbit_training,
         )
-        from trl.trainer.utils import peft_module_casting_to_bf16
+        try:
+            # trl < 0.27
+            from trl.trainer.utils import peft_module_casting_to_bf16
+        except ImportError:
+            # trl >= 0.27 moved it to trl.experimental.utils
+            from trl.experimental.utils import peft_module_casting_to_bf16
 
         proj_layers = self.projection_layer_names
         if self.lora_config.target_modules:
